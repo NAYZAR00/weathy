@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8fc8ff">
+  <title>Weather Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="web-shell">
+    <header class="site-header glass-panel">
+      <div class="branding">
+        <p class="eyebrow">Live weather website</p>
+        <h1>Weather Dashboard</h1>
+      </div>
+
+      <section class="search-card">
+        <div class="search-row">
+          <input id="cityInput" type="text" placeholder="Search city" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button id="searchBtn" type="button">Search</button>
+        </div>
+        <div id="citySuggestions" class="city-suggestions" aria-label="Related city results"></div>
+      </section>
+    </header>
+
+    <section class="content-grid">
+      <article class="current-weather glass-panel">
+        <div class="current-head">
+          <div>
+            <p class="eyebrow">Current location</p>
+            <h2 class="location-name" id="cityName">Taunggyi</h2>
+          </div>
+          <div class="weather-mark" id="weatherIcon" aria-hidden="true">⛅</div>
+        </div>
+
+        <p class="condition-text" id="summary">Mostly Cloudy</p>
+        <div class="temp-wrap">
+          <span class="temperature" id="temperature">27</span>
+          <span class="temp-unit">°C</span>
+        </div>
+        <p class="feels-like">Live weather details for your city.</p>
+
+        <div class="status-row">
+          <div class="status-pill">
+            <span class="status-label">Wind</span>
+            <span class="status-value" id="wind">12 km/h</span>
+          </div>
+          <div class="status-pill">
+            <span class="status-label">Today min</span>
+            <span class="status-value" id="todayMin">--</span>
+          </div>
+          <div class="status-pill">
+            <span class="status-label">Today max</span>
+            <span class="status-value" id="todayMax">--</span>
+          </div>
+        </div>
+      </article>
+
+      <section class="forecast-card glass-panel">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">10-day forecast</p>
+            <h2>Daily outlook</h2>
+          </div>
+          <span class="section-chip" id="updatedAt">Updated now</span>
+        </div>
+
+        <div id="forecastList" class="forecast-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

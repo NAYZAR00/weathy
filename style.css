@@ -1,0 +1,345 @@
+:root {
+  --text: #eef6ff;
+  --muted: rgba(238, 246, 255, 0.75);
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-line: rgba(255, 255, 255, 0.22);
+  --track: rgba(238, 246, 255, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 18% 10%, rgba(255, 255, 255, 0.24), transparent 24%),
+    radial-gradient(circle at 84% 16%, rgba(255, 255, 255, 0.16), transparent 20%),
+    linear-gradient(165deg, #b7d0e8 0%, #7e9fc3 55%, #506f93 100%);
+}
+
+.web-shell {
+  width: min(1180px, calc(100% - 40px));
+  margin: 28px auto;
+  display: grid;
+  gap: 18px;
+}
+
+.glass-panel {
+  border-radius: 28px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 42px rgba(23, 49, 79, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 20px;
+}
+
+.branding h1 {
+  margin: 4px 0 0;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.search-card {
+  min-width: min(420px, 100%);
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.search-row input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fcff;
+  padding: 12px 14px;
+  font: inherit;
+  outline: none;
+}
+
+.search-row input::placeholder {
+  color: rgba(248, 252, 255, 0.72);
+}
+
+.search-row button {
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #1f3d5d;
+  background: linear-gradient(180deg, #e9f4ff, #cadff2);
+  cursor: pointer;
+}
+
+.search-row button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.city-suggestions {
+  display: none;
+  margin-top: 8px;
+  gap: 8px;
+}
+
+.city-suggestions.open {
+  display: grid;
+}
+
+.suggestion-item {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #f8fcff;
+  text-align: left;
+  font: inherit;
+  padding: 9px 11px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.25fr);
+  gap: 18px;
+}
+
+.current-weather,
+.forecast-card {
+  padding: 20px;
+}
+
+.current-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.location-name {
+  margin: 8px 0 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.weather-mark {
+  width: 62px;
+  height: 62px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 2rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.condition-text {
+  margin: 14px 0 8px;
+  font-size: 1.05rem;
+  color: rgba(247, 251, 255, 0.92);
+}
+
+.temp-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.temperature {
+  font-size: clamp(4.3rem, 9vw, 6.8rem);
+  line-height: 0.9;
+  font-weight: 200;
+  letter-spacing: -0.08em;
+}
+
+.temp-unit {
+  margin-top: 12px;
+  font-size: 1.3rem;
+}
+
+.feels-like {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.status-pill {
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.status-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.status-value {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.section-header h2 {
+  margin: 4px 0 0;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.section-chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  white-space: nowrap;
+}
+
+.forecast-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.forecast-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 10px 11px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.day-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(247, 251, 255, 0.9);
+}
+
+.day-icon {
+  font-size: 1.1rem;
+}
+
+.forecast-body {
+  min-width: 0;
+}
+
+.forecast-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(247, 251, 255, 0.95);
+}
+
+.forecast-topline span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.range-track {
+  position: relative;
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.range-fill {
+  position: absolute;
+  top: 0;
+  left: var(--left);
+  width: var(--width);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(238, 246, 255, 0.94), rgba(179, 214, 244, 0.88));
+}
+
+@media (max-width: 980px) {
+  .web-shell {
+    width: min(920px, calc(100% - 24px));
+    margin: 12px auto;
+  }
+
+  .site-header {
+    grid-template-columns: 1fr;
+  }
+
+  .search-card {
+    min-width: 0;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .status-row {
+    grid-template-columns: 1fr;
+  }
+}
